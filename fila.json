@@ -24,6 +24,15 @@
     "legenda": "Um baralho comum por fora e uma rota de fuga por dentro. 🗺️\n\nNa Segunda Guerra, prisioneiros aliados na Alemanha recebiam cartas que, molhadas, revelavam pedaços de um mapa. Hoje só se conhecem dois baralhos completos.\n\nE na sua casa, qual é o jogo da família na noite de Natal? Conta aqui.\n\n#baralho #poker #vesperadenatal #quixeramobim"
   },
   {
+    "id": "story-natal",
+    "quando": "2026-12-25T00:00:00-03:00",
+    "aprovado": true,
+    "story": true,
+    "imagens": [
+      "story-natal-1.jpg"
+    ]
+  },
+  {
     "id": "00-tres-reis",
     "quando": "2026-12-25T19:00:00-03:00",
     "aprovado": true,
@@ -46,6 +55,15 @@
       "00-ano-no-baralho-4.jpg"
     ],
     "legenda": "Tem um ano inteiro dentro do baralho. ♠️♥️♣️♦️\n\n52 cartas, 4 naipes, 13 cartas em cada um. Some o valor de todas, junte um coringa e dá 365.\n\nQue 2027 venha com boas cartas. Marca quem não pode faltar na sua mesa.\n\n#feliz2027 #anonovo #poker #quixeramobim"
+  },
+  {
+    "id": "story-ano-novo",
+    "quando": "2027-01-01T00:00:00-03:00",
+    "aprovado": true,
+    "story": true,
+    "imagens": [
+      "story-ano-novo-1.jpg"
+    ]
   },
   {
     "id": "01-royal-flush",
