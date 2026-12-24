@@ -1,0 +1,36 @@
+name: Publicar
+on:
+  schedule:
+    # 19h07 às 23h52 em Fortaleza (UTC-3)
+    - cron: '7,22,37,52 22,23,0,1,2 * * *'
+  workflow_dispatch:
+    inputs:
+      verificar:
+        description: Só verificar, sem publicar
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: publicar
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Publicar ou verificar
+        env:
+          IG_ID: '17841424929396659'
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GUARDAR: guardar.sh
+          MODO: ${{ inputs.verificar && '--verificar' || '' }}
+        run: |
+          export IMAGENS_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)/artes"
+          node publicar.mjs $MODO
+      - name: Guardar o resultado
+        if: always()
+        run: bash guardar.sh
