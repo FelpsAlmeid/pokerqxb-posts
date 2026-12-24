@@ -70,6 +70,18 @@ test('mudanças trazidas do repositório durante o preparo são respeitadas', as
   const outra = await cenario([post()], { aoGuardar: `echo '{"situacao":"enviando","conteiner":"x"}' > estado/a.json` }); assert.equal(outra.publicou, 0);
   const revogado = await cenario([post()], { aoGuardar: `sed -i 's/"aprovado":true/"aprovado":false/' fila.json` }); assert.equal(revogado.publicou, 0);
 });
+const story = (o) => post({ story: true, imagens: ['1.jpg'], legenda: undefined, ...o });
+test('story: envia uma imagem, sem legenda, com a mesma reserva', async () => {
+  const r = await cenario([story()], { vezes: 2 });
+  assert.equal(r.publicou, 1); assert.equal(r.cod, 0); assert.equal(r.reservaNoEnvio, true); assert.equal(r.estado.a.situacao, 'publicado');
+  const m = r.pedidos.filter((p) => p.m === 'POST' && p.p === '/v27.0/1/media');
+  assert.deepEqual(m.map((p) => p.d), [{ media_type: 'STORIES', image_url: 'https://exemplo.test/a/1.jpg' }]);
+  assert.equal(r.pedidos.at(-1).d.creation_id, 'c1');
+});
+test('story malformado, sem aprovação ou no futuro: não chama a API', async () => {
+  const r = await cenario([story({ imagens: ['1.jpg', '2.jpg'] }), story({ id: 'b', legenda: 'x' }), story({ id: 'c', story: 'true' }), story({ id: 'd', aprovado: false }), story({ id: 'e', quando: agora(5) }), post({ id: 'f', imagens: ['1.jpg'] })]);
+  assert.equal(r.pedidos.length, 0); assert.equal(r.cod, 1); assert.equal(r.saida.match(/inválidas|não tem legenda|true ou false/g).length, 4);
+});
 test('mesma legenda em posts diferentes: publica os dois', async () => { const r = await cenario([post(), post({ id: 'b' })]); assert.equal(r.publicou, 2); });
 test('ensaio não chama a API', async () => { const r = await cenario([post()], { extra: ['--ensaio'] }); assert.equal(r.pedidos.length, 0); assert.match(r.saida, /sairia agora/); });
 test('verificar não publica', async () => { const r = await cenario([post()], { extra: ['--verificar'] }); assert.equal(r.cod, 0); assert.equal(r.publicou, 0); assert.match(r.saida, /@pokerqxb/); });

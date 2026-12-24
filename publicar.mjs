@@ -1,4 +1,4 @@
-// Publica no Instagram os carrosséis aprovados cuja hora chegou. Node 22+, sem dependências.
+// Publica no Instagram os carrosséis e stories aprovados cuja hora chegou. Node 22+, sem dependências.
 // Uso: node publicar.mjs               publica o que estiver aprovado e na hora
 //      node publicar.mjs --ensaio      mostra o que sairia, sem chamar a API
 //      node publicar.mjs --verificar   confere o token e se o Instagram consegue ler as artes, sem publicar
@@ -46,12 +46,17 @@ async function aguardar(id) {
 
 const endereco = (img) => `${env('IMAGENS_URL').replace(/\/$/, '')}/${img}`;
 
-async function publicar(post) {
+async function preparar(post) {
   const ig = env('IG_ID');
+  if (post.story) return (await chamar('POST', `${ig}/media`, { media_type: 'STORIES', image_url: endereco(post.imagens[0]) })).id;
   const itens = [];
   for (const img of post.imagens) itens.push((await chamar('POST', `${ig}/media`, { image_url: endereco(img), is_carousel_item: 'true' })).id);
   for (const id of itens) await aguardar(id);
-  const { id } = await chamar('POST', `${ig}/media`, { media_type: 'CAROUSEL', children: itens.join(','), caption: post.legenda });
+  return (await chamar('POST', `${ig}/media`, { media_type: 'CAROUSEL', children: itens.join(','), caption: post.legenda })).id;
+}
+
+async function publicar(post) {
+  const id = await preparar(post);
   await aguardar(id);
   // A reserva vai para o repositório antes do envio e nunca é desfeita aqui: em qualquer dúvida,
   // o post fica para conferência em vez de sair duas vezes.
@@ -61,15 +66,18 @@ async function publicar(post) {
   if (registro(post.id)?.conteiner !== id) throw new Error('outra execução registrou este post');
   if (JSON.stringify(ler('fila.json').find((p) => p.id === post.id)) !== JSON.stringify(post)) throw new Error('o post mudou na fila durante o preparo');
   if (atraso(post) > ATRASO_MAX) throw new Error('passou de 6 horas do horário durante o preparo, remarque');
-  const midia = await chamar('POST', `${ig}/media_publish`, { creation_id: id });
+  const midia = await chamar('POST', `${env('IG_ID')}/media_publish`, { creation_id: id });
   marcar(post.id, { situacao: 'publicado', midia: midia.id });
 }
 
 function invalido(p) {
   if (typeof p.id !== 'string' || !/^[\w-]+$/.test(p.id) || fila.filter((x) => x.id === p.id).length > 1) return 'id inválido ou repetido';
   if (Number.isNaN(Date.parse(p.quando)) || !/(Z|[+-]\d\d:\d\d)$/.test(p.quando)) return 'data inválida ou sem fuso';
-  if (!Array.isArray(p.imagens) || p.imagens.length < 2 || p.imagens.length > 10 || !p.imagens.every((i) => IMAGEM.test(i))) return 'imagens inválidas';
-  if (typeof p.legenda !== 'string' || !p.legenda.trim() || p.legenda.length > 2200) return 'legenda vazia ou longa demais';
+  if (p.story !== undefined && typeof p.story !== 'boolean') return 'story deve ser true ou false';
+  const [min, max] = p.story ? [1, 1] : [2, 10];
+  if (!Array.isArray(p.imagens) || p.imagens.length < min || p.imagens.length > max || !p.imagens.every((i) => IMAGEM.test(i))) return 'imagens inválidas';
+  if (p.story && p.legenda !== undefined) return 'story não tem legenda';
+  if (!p.story && (typeof p.legenda !== 'string' || !p.legenda.trim() || p.legenda.length > 2200)) return 'legenda vazia ou longa demais';
   const falta = p.imagens.find((i) => !existsSync(`artes/${i}`));
   return falta ? `falta artes/${falta}` : null;
 }
