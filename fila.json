@@ -1,11 +1,51 @@
 [
-  { "id": "01-royal-flush", "quando": "2027-01-05T19:00:00-03:00", "aprovado": true,
-    "imagens": ["01-royal-flush-1.jpg", "01-royal-flush-2.jpg", "01-royal-flush-3.jpg", "01-royal-flush-4.jpg"],
-    "legenda": "Se Quixeramobim inteira recebesse uma mão de Texas Hold'em até o river, quantos royal flushes sairiam? Pela conta, dois ou três. 🂡\n\nSozinho, a chance é de 1 em 30.940. Tem gente que joga a vida toda e nunca vê um.\n\nVocê já viu? Conta aqui quem fez e em que mesa.\n\n#poker #texasholdem #quixeramobim #sertaocentral" },
-  { "id": "02-bruno-foster", "quando": "2027-01-07T19:00:00-03:00", "aprovado": true,
-    "imagens": ["02-bruno-foster-1.jpg", "02-bruno-foster-2.jpg", "02-bruno-foster-3.jpg", "02-bruno-foster-4.jpg"],
-    "legenda": "Em 2014, a mesa final do torneio mais famoso do poker tinha um cearense. Bruno Politano, o Foster, passou por milhares de jogadores e foi o primeiro brasileiro no November Nine.\n\nChegou com a menor pilha, terminou em 8º e caiu com Q-10 contra um par de setes.\n\nCom poucas fichas, você ia de Q-10 ou largava?\n\n#poker #wsop #ceara #quixeramobim" },
-  { "id": "03-republica-1824", "quando": "2027-01-09T19:00:00-03:00", "aprovado": true,
-    "imagens": ["03-republica-1824-1.jpg", "03-republica-1824-2.jpg", "03-republica-1824-3.jpg", "03-republica-1824-4.jpg", "03-republica-1824-5.jpg"],
-    "legenda": "Hoje faz 203 anos que Quixeramobim foi all-in contra o imperador.\n\nEm 9 de janeiro de 1824, a Câmara da vila, que ainda se chamava Campo Maior, declarou destituída a dinastia de Bragança e decidiu instaurar uma república. O Brasil só faria isso em 1889.\n\nVocê aprendeu isso na escola? Marca alguém daqui que precisa saber.\n\n#quixeramobim #historiadoceara #sertaocentral #ceara" }
+  {
+    "id": "00-embaralhar",
+    "quando": "2026-12-23T22:00:00-03:00",
+    "aprovado": true,
+    "imagens": [
+      "00-embaralhar-1.jpg",
+      "00-embaralhar-2.jpg",
+      "00-embaralhar-3.jpg",
+      "00-embaralhar-4.jpg"
+    ],
+    "legenda": "Embaralhou bem? Então é quase certo que essa ordem de cartas nunca tinha aparecido no mundo. ♠️\n\nUm baralho de 52 cartas pode ficar em tantas ordens que nem o Ceará inteiro, embaralhando sem parar desde o Big Bang, chegaria perto de repetir uma.\n\nMarca aqui o pior embaralhador da sua mesa.\n\n#poker #baralho #quixeramobim #ceara"
+  },
+  {
+    "id": "01-royal-flush",
+    "quando": "2027-01-05T19:00:00-03:00",
+    "aprovado": true,
+    "imagens": [
+      "01-royal-flush-1.jpg",
+      "01-royal-flush-2.jpg",
+      "01-royal-flush-3.jpg",
+      "01-royal-flush-4.jpg"
+    ],
+    "legenda": "Se Quixeramobim inteira recebesse uma mão de Texas Hold'em até o river, quantos royal flushes sairiam? Pela conta, dois ou três. 🂡\n\nSozinho, a chance é de 1 em 30.940. Tem gente que joga a vida toda e nunca vê um.\n\nVocê já viu? Conta aqui quem fez e em que mesa.\n\n#poker #texasholdem #quixeramobim #sertaocentral"
+  },
+  {
+    "id": "02-bruno-foster",
+    "quando": "2027-01-07T19:00:00-03:00",
+    "aprovado": true,
+    "imagens": [
+      "02-bruno-foster-1.jpg",
+      "02-bruno-foster-2.jpg",
+      "02-bruno-foster-3.jpg",
+      "02-bruno-foster-4.jpg"
+    ],
+    "legenda": "Em 2014, a mesa final do torneio mais famoso do poker tinha um cearense. Bruno Politano, o Foster, passou por milhares de jogadores e foi o primeiro brasileiro no November Nine.\n\nChegou com a menor pilha, terminou em 8º e caiu com Q-10 contra um par de setes.\n\nCom poucas fichas, você ia de Q-10 ou largava?\n\n#poker #wsop #ceara #quixeramobim"
+  },
+  {
+    "id": "03-republica-1824",
+    "quando": "2027-01-09T19:00:00-03:00",
+    "aprovado": true,
+    "imagens": [
+      "03-republica-1824-1.jpg",
+      "03-republica-1824-2.jpg",
+      "03-republica-1824-3.jpg",
+      "03-republica-1824-4.jpg",
+      "03-republica-1824-5.jpg"
+    ],
+    "legenda": "Hoje faz 203 anos que Quixeramobim foi all-in contra o imperador.\n\nEm 9 de janeiro de 1824, a Câmara da vila, que ainda se chamava Campo Maior, declarou destituída a dinastia de Bragança e decidiu instaurar uma república. O Brasil só faria isso em 1889.\n\nVocê aprendeu isso na escola? Marca alguém daqui que precisa saber.\n\n#quixeramobim #historiadoceara #sertaocentral #ceara"
+  }
 ]
